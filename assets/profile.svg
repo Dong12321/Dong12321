@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="238" viewBox="0 0 1200 238" role="img" aria-labelledby="name desc">
+  <title id="name">Dong12321 · AI Applications &amp; Agent Engineering</title>
+  <desc id="desc">A message, a tool call and a confirmed result connected by a branching path.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".18">
+      <stop stop-color="#102a41"/><stop offset="1" stop-color="#123952"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.35" fill="#91bed0" opacity=".37"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".35" stop-color="white"/></linearGradient>
+    <mask id="field"><path d="M480 0H1200V238H480Z" fill="url(#fade)"/></mask>
+    <linearGradient id="path"><stop stop-color="#57cfc5"/><stop offset="1" stop-color="#aaf7ce"/></linearGradient>
+  </defs>
+  <rect width="1200" height="238" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="238" fill="url(#grid)" mask="url(#field)"/>
+  <g font-family="'Segoe UI',Arial,sans-serif">
+    <text x="52" y="121" font-weight="700" font-size="78" letter-spacing="-2.8" fill="#f2f8fc">Dong12321</text>
+    <text x="55" y="170" font-family="Consolas,'Courier New',monospace" font-size="22" letter-spacing="1.6" fill="#83e9d1">AI APPLICATIONS / AGENT ENGINEERING</text>
+  </g>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M582 118H682M743 118H779C832 118 804 54 863 54H917C984 54 951 118 1019 118H1085" stroke="url(#path)" stroke-width="5"/>
+    <path d="M743 118H779C832 118 804 184 863 184H917C984 184 951 118 1019 118H1085" stroke="#78aabe" stroke-dasharray="6 9" stroke-width="3.5"/>
+    <g fill="#153b55" stroke="#9ddfd4" stroke-width="3">
+      <circle cx="590" cy="118" r="6"/><rect x="643" y="74" width="98" height="89" rx="23"/>
+    </g>
+    <path d="M671 99H714V130H695L682 141V130H671Z" stroke="#c9fff0" stroke-width="4"/>
+    <path d="M682 110H703M682 119H696" stroke="#c9fff0" stroke-width="3.5"/>
+    <rect x="857" y="18" width="76" height="72" rx="18" fill="#b6f9e2"/>
+    <path d="M885 42L872 54L885 66M905 42L918 54L905 66M900 36L890 72" stroke="#114057" stroke-width="4.5"/>
+    <rect x="867" y="157" width="56" height="54" rx="15" fill="#183f59" stroke="#6e9fb5" stroke-width="2.5"/>
+    <path d="M906 180a12 12 0 1 0 0 9M906 170V181H895" stroke="#a6c9d7" stroke-width="3.6"/>
+    <circle cx="1074" cy="118" r="54" stroke="#b0f1d8" opacity=".45" stroke-width="2"/>
+    <circle cx="1074" cy="118" r="43" fill="#ffcc7e"/>
+    <path d="M1053 118L1067 132L1096 102" stroke="#122e44" stroke-width="7"/>
+  </g>
+</svg>
