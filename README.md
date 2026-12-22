@@ -1,32 +1,61 @@
 ![Dong12321 · AI 应用开发与 Agent 工程](./assets/profile.svg)
 
-# AI 应用开发与 Agent 工程
+# AI Native 应用开发与 Agent 工程
 
-我做 AI 应用时，喜欢从用户的下一句话开始想。训练计划排好了，用户说“今天只有 15 分钟”，哪些条件需要重新确认？连续发了三张照片，其中一张没认出来，怎样让用户只重试那一张？
+我做 AI 应用时，习惯先写下用户可能说的**第二句话**。
 
-这两个问题分别来自我做的 **循练** 和 **食光与你**。
+> “今天只有 15 分钟。”　“沙发也照刚才的风格。”　“第二张没识别出来，再试一次。”
 
-## 循练 · 私人运动训练 Agent
+用户只说了变化的部分。对我来说，AI Native 应用要让人能这样自然地改主意。Agent 负责记住仍然有效的条件，调用工具接着做，只追问缺失的信息，把关键决定留给用户。
 
-面向健身、羽毛球和篮球爱好者，把训练计划、打卡和复盘放进同一段对话。用户临时缩短训练时间时，助手会沿用已有的器材和场地信息，参考上次训练反馈，只追问缺少的条件。
+## [循练](https://github.com/Dong12321/fittrace-sport-agent) · 私人运动训练 Agent
 
-- **从建议到执行**　用 LangGraph 编排追问、资料检索和计划生成，通过 MCP 读取当前用户的专项档案与训练记录。
-- **让用户掌握写入权限**　区分“怎么记录”和“帮我记录”。计划通过时长、器材等条件校验，用户确认后才生效。旧草稿不能覆盖新计划，重复打卡只记一次。
+循练把健身、羽毛球和篮球的训练计划、打卡与复盘放在同一段对话里。用户拿到一份居家哑铃计划后说“今天只有 15 分钟”，助手就按新时长重排，依然用家里的哑铃。
 
-[项目源码](https://github.com/Dong12321/fittrace-sport-agent) · [系统架构与业务样例](https://github.com/Dong12321/fittrace-sport-agent/blob/main/docs/系统架构与业务样例.md)
+我用 LangGraph 编排追问、检索和计划生成，通过 MCP 读取本人当前运动项目的档案和记录。每次改动后，程序重新检查时长、器材和场地。**只有用户确认过的最新草稿才能生效。**
 
-## 食光与你 · 双人相册与多模态记录助手
+[系统架构与对话样例](https://github.com/Dong12321/fittrace-sport-agent/blob/ec939bf3583d79f3d10c4ffc62574239cba40aae/docs/系统架构与业务样例.md) · [多轮复训测试](https://github.com/Dong12321/fittrace-sport-agent/blob/ec939bf3583d79f3d10c4ffc62574239cba40aae/evals/tests/integration/test_return_to_training.py)
 
-一款让两个人一起记录日常的微信小程序。发一张照片，附上一句“昨天晚上一起做的”，助手会结合照片、附言和可用的时间信息，拟好标题与描述。两个人可以在相册里回看确认保存的记录。
+## DocMind · 企业制度问答与财报分析（私有项目）
 
-- **让助手少猜一点**　优先保留用户写明的标题、分类和时间，再由多模态模型补充缺失信息。每条记录先生成可编辑草稿。
-- **单张失败，单张重试**　用消息 ID 关联原图、附言和任务状态。连续发图时，点失败消息即可找回对应照片和时间，复用已上传的文件，不影响其他记录。
+“这家公司去年营收增长了多少？管理层怎么解释？”
 
-[项目源码](https://github.com/Dong12321/shiguang-with-you) · [Harness 设计与重试流程](https://github.com/Dong12321/shiguang-with-you/blob/main/小wer_Harness架构说明.md) · [多模态云函数](https://github.com/Dong12321/shiguang-with-you/blob/main/miniprogram/cloudfunctions/xiaowerAi/index.js)
+我把查证过程分成两步。DocMind 先核对表头和报告期，从表格里取出两期营收，交给程序计算同比增幅。接着，它回到财报正文，找出管理层给出的解释。回答附上**取数页码、计算过程和原文出处**，读者能自己复算，也能核对解释。
 
-## 更多项目
+## [家居资产智能搭配](https://github.com/Dong12321/asset_matching_agent) · 多轮对话与图文检索
 
-| 项目 | 解决的问题 | 代码入口 |
-| --- | --- | --- |
-| [家居资产智能搭配](https://github.com/Dong12321/asset_matching_agent) | 设计师说“客厅沙发也照刚才的风格”，沿用上一轮的风格，重新定位家具，再结合参考图找出同品类候选。 | [按资产检索](https://github.com/Dong12321/asset_matching_agent/blob/main/backend/app/chat/agent/tools/style_match/stage2/search_per_asset.py) |
-| [多源数据与知识图谱](https://github.com/Dong12321/data_association) | 把分散在文档和业务表中的事件、实体与关系组织成图谱，支持从一个实体追查相关记录。 | [文本处理](https://github.com/Dong12321/data_association/blob/main/app/text_extractor/text_tasks.py) · [关系处理](https://github.com/Dong12321/data_association/blob/main/app/knowledge_graph/services/relation_instance_services.py) |
+设计师选好一把椅子，又说“客厅沙发也照刚才的风格”。助手沿用上一轮的风格，把检索对象换成沙发。
+
+我把**品类设为硬约束**。系统结合参考图提取风格线索，在同品类里按标签找候选，再结合标签匹配度和向量相似度排序。标签没有命中时，仍然只找沙发，并把结果标成近似匹配。
+
+[按家具并行检索](https://github.com/Dong12321/asset_matching_agent/blob/main/backend/app/chat/agent/tools/style_match/stage2/search_per_asset.py) · [候选筛选与排序](https://github.com/Dong12321/asset_matching_agent/blob/main/backend/app/chat/agent/tools/style_match/stage2/multi_path_search.py)
+
+## [食光与你](https://github.com/Dong12321/shiguang-with-you) · 双人相册与多模态记录助手
+
+发一张照片，配上“昨天晚上一起做的”，小程序就会拟好一条相册记录。助手优先采用用户写明的时间、标题和分类，再结合图片补齐缺失信息。草稿可以编辑，确认保存后两个人都能回看。
+
+连续发三张照片，第二张识别失败怎么办？我用消息 ID 关联原图、附言、时间和任务状态。点第二条消息重试，就能复用已上传的照片，另外两条记录不受影响。
+
+[任务编排与重试流程](https://github.com/Dong12321/shiguang-with-you/blob/main/小wer_Harness架构说明.md) · [多模态云函数](https://github.com/Dong12321/shiguang-with-you/blob/main/miniprogram/cloudfunctions/xiaowerAi/index.js)
+
+## [多源数据与知识图谱](https://github.com/Dong12321/data_association) · 从文档提取到关系查询
+
+“这家机构参与过哪些事件？”线索散落在多份文档和业务表里。我把它们组织成图谱，让使用者可以从机构出发，沿着关系查到相关记录。
+
+文本提取在后台异步执行，可以查看任务进度和提取结果。关系入库前，程序会核对起点、关系类型和终点。同一份材料重复导入时，已有的关系不会再写一次。
+
+[文本提取与事件入库](https://github.com/Dong12321/data_association/blob/main/app/text_extractor/text_tasks.py) · [关系查询与去重](https://github.com/Dong12321/data_association/blob/main/app/knowledge_graph/services/relation_instance_services.py)
+
+---
+
+## 一次误判，怎样变成一组回归测试
+
+有次给一份没填体重的档案做饮食计划，循练把“卧推 60 kg”当成了“体重 60 kg”。我修正了取值规则，把几种容易混淆的说法放进了[同一组回归测试](https://github.com/Dong12321/fittrace-sport-agent/blob/ec939bf3583d79f3d10c4ffc62574239cba40aae/evals/tests/integration/test_nutrition_weight.py)。
+
+| 用户怎么说 | 系统应该怎样处理 |
+| --- | --- |
+| “卧推 60 kg，做了 3 组” | 体重仍然未知，需要时再问 |
+| “体重 72 kg，卧推 60 kg” | 饮食计划使用 72 kg |
+| “目标体重 60 kg” | 区分目标值和当前体重 |
+
+我会对照**用户看到的回答、工具收到的参数、数据库里实际发生的变化**，检查 Agent 有没有做到它说的事。
