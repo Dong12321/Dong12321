@@ -12,7 +12,7 @@
 
 下面这些项目，都是围绕这类真实边界问题做出的工程实践。
 
-## [循练](https://github.com/Dong12321/fittrace-sport-agent) · 私人运动训练 Agent
+## [循练](https://github.com/Dong12321/fittrace-sport-agent) · 私人运动训练 Agent https://fittrace.icu/
 
 面向健身、羽毛球和篮球场景，把训练计划生成、打卡与复盘收进同一段对话。当用户中途调整时长、场地或状态时，系统沿用已有约束，只追问缺失条件，而不是推倒重来。
 
