@@ -50,16 +50,3 @@
 
 [文本提取与事件入库](https://github.com/Dong12321/data_association/blob/main/app/text_extractor/text_tasks.py) · [关系查询与去重](https://github.com/Dong12321/data_association/blob/main/app/knowledge_graph/services/relation_instance_services.py)
 
-## 怎样设计 Agent 评测
-
-测 Agent 不能只看回复像不像人话。我做评测的核心原则，是同时对照**用户看到的回答、工具收到的参数、数据库里实际发生的变化**，确认系统真的做到了它说的事。
-
-具体会按三层来拆：
-
-| 评测维度 | 重点验证什么 | 典型做法 |
-| --- | --- | --- |
-| **边界与歧义提取** | 容易混淆的表达会不会被误判或错提 | 围绕单条误判补齐正例、负例与混淆项（例如区分“卧推 60 kg”“体重 72 kg”与“目标体重 60 kg”），固化为[对比回归集](https://github.com/Dong12321/fittrace-sport-agent/blob/ec939bf3583d79f3d10c4ffc62574239cba40aae/evals/tests/integration/test_nutrition_weight.py) |
-| **多轮状态与工具调用** | 上下文继承、缺参追问与校验逻辑是否稳定 | 覆盖中途改条件、跨轮复训等长链路，验证旧约束是否保留、工具入参和程序硬校验是否按预期触发（如[多轮复训测试](https://github.com/Dong12321/fittrace-sport-agent/blob/ec939bf3583d79f3d10c4ffc62574239cba40aae/evals/tests/integration/test_return_to_training.py)） |
-| **可控写入与异常恢复** | 边界或失败路径下会不会污染真实状态 | 验证未确认草稿不生效、旧草稿不覆盖新计划、重复写入幂等防重，以及局部失败后的状态隔离 |
-
-遇到一次误判时，我不只改单条规则或 Prompt，而是先定位问题落在哪一层（路由截断、字段提取、检索约束还是工具校验），再把同类边界说法扩成一组对比用例并入回归集，避免修好一处、带坏另一处。
