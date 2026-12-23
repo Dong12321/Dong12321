@@ -20,7 +20,7 @@
 
 [系统架构与对话样例](https://github.com/Dong12321/fittrace-sport-agent/blob/ec939bf3583d79f3d10c4ffc62574239cba40aae/docs/系统架构与业务样例.md) · [多轮复训测试](https://github.com/Dong12321/fittrace-sport-agent/blob/ec939bf3583d79f3d10c4ffc62574239cba40aae/evals/tests/integration/test_return_to_training.py)
 
-## DocMind · 企业制度问答与财报分析（私有项目）
+## DocMind · 企业制度问答与财报分析
 
 面向企业制度查询与财报分析，把“数据核对”和“正文归因”拆成两步，避免模型在长文本里直接心算或混淆口径。
 
